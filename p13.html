@@ -1,0 +1,39 @@
+<html>
+ <body>
+ YEAR : <input type="text" id="year_get"><br><br> MONTH (1 - 12): <input type="text" id="month_get"><br>
+<input type="button" id="subtn" value="Display Calender" onclick="generate()" ><br><br><br>
+<div id="content"> </div>
+ 
+</body>
+<script>
+function generate() {
+	var year = Number(document.getElementById("year_get").value);
+	var month = Number(document.getElementById("month_get").value);
+	var content = document.getElementById("content");
+
+	if (!Number.isInteger(year) || year < 1 || !Number.isInteger(month) || month < 1 || month > 12) {
+		content.textContent = "Enter a valid year and month (1–12).";
+		return;
+	}
+    var date = new Date(0);
+	date.setFullYear(year, month - 1, 1);
+	var daysInMonth = new Date(0);
+	daysInMonth.setFullYear(year, month, 0);
+
+	var calendar = "<table border='1' id='calender'><tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr><tr>";
+	for (var i = 0; i < date.getDay(); i++) {
+		calendar += "<td></td>";
+	}
+    for (var day = 1; day <= daysInMonth.getDate(); day++) {
+		calendar += "<td>" + day + "</td>";
+		if ((date.getDay() + day) % 7 === 0 && day < daysInMonth.getDate()) {
+			calendar += "</tr><tr>";
+		}
+	}
+    calendar += "</tr></table>";
+	content.innerHTML = calendar;
+}
+</script>
+</html>
+</script>
+ 
